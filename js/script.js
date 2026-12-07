@@ -9,16 +9,22 @@
     const body = document.body;
     const EMAIL = 'peetzzz.tim@gmail.com';
 
-    /* Contact form delivery. Default provider needs no account: the first submission
-       sends an activation link to EMAIL; after confirming, every lead arrives by email.
-       Switch provider here if you later prefer Formspree / Web3Forms. */
+    /* Contact form delivery.
+       Web3Forms / Formspree APIs are built for browser fetch (proper CORS), unlike
+       FormSubmit's ajax endpoint which fails preflight from github.io.
+       Get a free key: web3forms.com -> enter EMAIL -> copy the access key here. */
     const FORM_CONFIG = {
-        provider: 'formsubmit',            // 'formsubmit' | 'formspree' | 'web3forms'
-        email: EMAIL,                      // formsubmit recipient
-        formspreeId: '',                   // e.g. 'xwpekqjr'
-        web3formsKey: ''                   // e.g. '00000000-0000-0000-0000-000000000000'
+        provider: 'web3forms',             // 'web3forms' | 'formspree'
+        web3formsKey: '28333134-5ddc-433d-9734-57230ede1bd8',                  // <-- paste your Web3Forms access key
+        formspreeId: '',                   // or Formspree form ID, e.g. 'xwpekqjr'
+        email: EMAIL
     };
     let formStatus = 'ожидание';
+
+    const formConfigured = () =>
+        FORM_CONFIG.provider === 'web3forms' ? FORM_CONFIG.web3formsKey.trim().length > 0
+            : FORM_CONFIG.provider === 'formspree' ? FORM_CONFIG.formspreeId.trim().length > 0
+                : false;
 
     /* ---------- Preloader + hero entrance ---------- */
     const preloader = $('.preloader');
@@ -166,10 +172,11 @@
             const label = s === 'local' ? 'своё фото' : s === 'demo' ? 'демо' : 'проверка…';
             return `<li class="is-${s}"><i></i><span class="photo-debug-file">${folder}/${name}</span><em>${label}</em></li>`;
         }).join('');
-        const target = FORM_CONFIG.provider === 'formsubmit' ? FORM_CONFIG.email
-            : FORM_CONFIG.provider === 'formspree' ? (FORM_CONFIG.formspreeId || 'ID не задан')
-                : (FORM_CONFIG.web3formsKey ? 'key задан' : 'key не задан');
-        debugEl.querySelector('.photo-debug-form').textContent = `Форма: ${FORM_CONFIG.provider} → ${target} · ${formStatus}`;
+        const target = FORM_CONFIG.provider === 'web3forms'
+            ? (formConfigured() ? 'key задан' : 'KEY НЕ ЗАДАН')
+            : (formConfigured() ? FORM_CONFIG.formspreeId : 'ID НЕ ЗАДАН');
+        debugEl.querySelector('.photo-debug-form').textContent =
+            `Форма: ${FORM_CONFIG.provider} → ${target} · ${formStatus}`;
     }
 
     probeSlots();
@@ -298,11 +305,10 @@
     const submitBtn = $('.contact-button', form);
     const btnLabel = $('.btn-label', submitBtn);
 
-    const endpointFor = () => {
-        if (FORM_CONFIG.provider === 'formspree') return `https://formspree.io/f/${FORM_CONFIG.formspreeId}`;
-        if (FORM_CONFIG.provider === 'web3forms') return 'https://api.web3forms.com/submit';
-        return `https://formsubmit.co/ajax/${encodeURIComponent(FORM_CONFIG.email)}`;
-    };
+    const endpointFor = () =>
+        FORM_CONFIG.provider === 'formspree'
+            ? `https://formspree.io/f/${FORM_CONFIG.formspreeId.trim()}`
+            : 'https://api.web3forms.com/submit';
 
     const payloadFor = data => {
         const fields = {
@@ -316,22 +322,12 @@
         if (FORM_CONFIG.provider === 'formspree') {
             return { ...fields, _subject: subject, _gotcha: data.get('_honey') || '' };
         }
-        if (FORM_CONFIG.provider === 'web3forms') {
-            return {
-                access_key: FORM_CONFIG.web3formsKey,
-                subject,
-                from_name: 'Сайт RIFF',
-                botcheck: data.get('_honey') || '',
-                ...fields
-            };
-        }
         return {
-            ...fields,
-            _subject: subject,
-            _template: 'table',
-            _captcha: 'false',
-            _honey: data.get('_honey') || '',
-            _autoresponse: 'Спасибо! Мы получили вашу заявку и ответим в течение дня. — RIFF'
+            access_key: FORM_CONFIG.web3formsKey.trim(),
+            subject,
+            from_name: 'Сайт RIFF',
+            botcheck: data.get('_honey') || '',
+            ...fields
         };
     };
 
@@ -360,6 +356,11 @@
         if (!form.reportValidity()) return;
         const data = new FormData(form);
         if (data.get('_honey')) { form.reset(); return; }   // bot trap: silently drop
+        if (!formConfigured()) {
+            formStatus = 'не настроена (нет ключа)'; renderDebug();
+            showError('Форма ещё не подключена к почтовому сервису.', data);
+            return;
+        }
         if (!navigator.onLine) {
             formStatus = 'ошибка (offline)'; renderDebug();
             showError('Похоже, нет интернета.', data);
@@ -377,7 +378,7 @@
                 signal: ctrl.signal
             });
             const json = await res.json().catch(() => ({}));
-            const ok = res.ok && (json.success === true || json.success === 'true' || json.ok === true || res.status === 200);
+            const ok = res.ok && (json.success === true || json.success === 'true' || json.ok === true);
             if (!ok) throw new Error(json.message || `HTTP ${res.status}`);
             formStatus = 'отправлено ✓'; renderDebug();
             successEmail.textContent = data.get('email');
