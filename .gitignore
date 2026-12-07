@@ -1,0 +1,16 @@
+﻿# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temp / logs
+*.log
+.cache/
+
+# Future tooling
+node_modules/
+dist/
