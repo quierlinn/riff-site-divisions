@@ -1,4 +1,4 @@
-/* RIFF landing — interactions + drop-in photo slots. No dependencies. */
+/* RIFF landing — interactions, drop-in photo slots, live contact form. No dependencies. */
 (() => {
     'use strict';
 
@@ -8,6 +8,17 @@
     const finePointer = matchMedia('(hover: hover) and (pointer: fine)').matches;
     const body = document.body;
     const EMAIL = 'peetzzz.tim@gmail.com';
+
+    /* Contact form delivery. Default provider needs no account: the first submission
+       sends an activation link to EMAIL; after confirming, every lead arrives by email.
+       Switch provider here if you later prefer Formspree / Web3Forms. */
+    const FORM_CONFIG = {
+        provider: 'formsubmit',            // 'formsubmit' | 'formspree' | 'web3forms'
+        email: EMAIL,                      // formsubmit recipient
+        formspreeId: '',                   // e.g. 'xwpekqjr'
+        web3formsKey: ''                   // e.g. '00000000-0000-0000-0000-000000000000'
+    };
+    let formStatus = 'ожидание';
 
     /* ---------- Preloader + hero entrance ---------- */
     const preloader = $('.preloader');
@@ -95,11 +106,11 @@
         img.dataset.demo = img.src;
         img.addEventListener('load', () => img.classList.add('img-loaded'));
         img.addEventListener('error', () => {
-            if (img.dataset.usingLocal === '1') {          // local file vanished → back to demo
+            if (img.dataset.usingLocal === '1') {
                 img.dataset.usingLocal = '0';
                 img.src = img.dataset.demo;
             } else if (box) {
-                box.classList.add('img-failed');             // demo also failed → CSS-art fallback
+                box.classList.add('img-failed');
             }
         });
         if (img.complete && img.naturalWidth) img.classList.add('img-loaded');
@@ -107,7 +118,7 @@
 
     const applyLocal = (el, path) => {
         if (el.tagName === 'IMG') { el.dataset.usingLocal = '1'; el.src = path; }
-        else el.href = path;                             // gallery full-size link
+        else el.href = path;
     };
 
     const probeSlots = (bust = false) => {
@@ -123,7 +134,7 @@
         });
     };
 
-    /* ---------- Debug panel (?debug) — see which slots are still demo ---------- */
+    /* ---------- Debug panel (?debug) ---------- */
     let debugOn = new URLSearchParams(location.search).has('debug');
     let debugEl = null;
     function renderDebug() {
@@ -136,7 +147,8 @@
                 '<span class="photo-debug-count"></span>' +
                 '<button type="button" class="photo-debug-recheck">Проверить снова</button>' +
                 '<button type="button" class="photo-debug-close" aria-label="Закрыть">✕</button></div>' +
-                '<ul class="photo-debug-list"></ul>';
+                '<ul class="photo-debug-list"></ul>' +
+                '<div class="photo-debug-form"></div>';
             body.append(debugEl);
             debugEl.querySelector('.photo-debug-close').addEventListener('click', () => { debugOn = false; debugEl.remove(); debugEl = null; });
             debugEl.querySelector('.photo-debug-recheck').addEventListener('click', () => {
@@ -154,6 +166,10 @@
             const label = s === 'local' ? 'своё фото' : s === 'demo' ? 'демо' : 'проверка…';
             return `<li class="is-${s}"><i></i><span class="photo-debug-file">${folder}/${name}</span><em>${label}</em></li>`;
         }).join('');
+        const target = FORM_CONFIG.provider === 'formsubmit' ? FORM_CONFIG.email
+            : FORM_CONFIG.provider === 'formspree' ? (FORM_CONFIG.formspreeId || 'ID не задан')
+                : (FORM_CONFIG.web3formsKey ? 'key задан' : 'key не задан');
+        debugEl.querySelector('.photo-debug-form').textContent = `Форма: ${FORM_CONFIG.provider} → ${target} · ${formStatus}`;
     }
 
     probeSlots();
@@ -274,17 +290,120 @@
         }
     });
 
-    /* ---------- Form → pre-filled mailto ---------- */
-    $('.contact-form').addEventListener('submit', e => {
-        e.preventDefault();
-        const data = new FormData(e.currentTarget);
-        const direction = data.get('direction');
-        const subject = encodeURIComponent(`RIFF — ${direction}`);
-        const text = encodeURIComponent(
-            `Имя: ${data.get('name')}\nНаправление: ${direction}\n\n${data.get('message')}`
+    /* ---------- Contact form: real delivery, live states, never lose a lead ---------- */
+    const form = $('#contact-form');
+    const successBox = $('#form-success');
+    const successEmail = $('#success-email');
+    const errorBox = $('#form-error');
+    const submitBtn = $('.contact-button', form);
+    const btnLabel = $('.btn-label', submitBtn);
+
+    const endpointFor = () => {
+        if (FORM_CONFIG.provider === 'formspree') return `https://formspree.io/f/${FORM_CONFIG.formspreeId}`;
+        if (FORM_CONFIG.provider === 'web3forms') return 'https://api.web3forms.com/submit';
+        return `https://formsubmit.co/ajax/${encodeURIComponent(FORM_CONFIG.email)}`;
+    };
+
+    const payloadFor = data => {
+        const fields = {
+            'Имя': data.get('name'),
+            'Email': data.get('email'),
+            'Телефон': data.get('phone') || '—',
+            'Направление': data.get('direction'),
+            'Сообщение': data.get('message')
+        };
+        const subject = `RIFF — заявка: ${data.get('direction')}`;
+        if (FORM_CONFIG.provider === 'formspree') {
+            return { ...fields, _subject: subject, _gotcha: data.get('_honey') || '' };
+        }
+        if (FORM_CONFIG.provider === 'web3forms') {
+            return {
+                access_key: FORM_CONFIG.web3formsKey,
+                subject,
+                from_name: 'Сайт RIFF',
+                botcheck: data.get('_honey') || '',
+                ...fields
+            };
+        }
+        return {
+            ...fields,
+            _subject: subject,
+            _template: 'table',
+            _captcha: 'false',
+            _honey: data.get('_honey') || '',
+            _autoresponse: 'Спасибо! Мы получили вашу заявку и ответим в течение дня. — RIFF'
+        };
+    };
+
+    const setSending = on => {
+        form.classList.toggle('is-sending', on);
+        submitBtn.disabled = on;
+        btnLabel.textContent = on ? 'Отправляем…' : 'Отправить заявку';
+    };
+
+    const showError = (msg, data) => {
+        const bodyText = encodeURIComponent(
+            `Имя: ${data.get('name')}\nEmail: ${data.get('email')}\nТелефон: ${data.get('phone') || '—'}\nНаправление: ${data.get('direction')}\n\n${data.get('message')}`
         );
-        location.href = `mailto:${EMAIL}?subject=${subject}&body=${text}`;
-        notify('Открываем почтовый клиент…');
+        errorBox.innerHTML = '';
+        errorBox.append(document.createTextNode(msg + ' '));
+        const a = document.createElement('a');
+        a.href = `mailto:${EMAIL}?subject=${encodeURIComponent('RIFF — заявка: ' + data.get('direction'))}&body=${bodyText}`;
+        a.textContent = 'Написать напрямую →';
+        errorBox.append(a);
+        errorBox.hidden = false;
+    };
+
+    form.addEventListener('submit', async e => {
+        e.preventDefault();
+        errorBox.hidden = true;
+        if (!form.reportValidity()) return;
+        const data = new FormData(form);
+        if (data.get('_honey')) { form.reset(); return; }   // bot trap: silently drop
+        if (!navigator.onLine) {
+            formStatus = 'ошибка (offline)'; renderDebug();
+            showError('Похоже, нет интернета.', data);
+            return;
+        }
+        setSending(true);
+        formStatus = 'отправка…'; renderDebug();
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 15000);
+        try {
+            const res = await fetch(endpointFor(), {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+                body: JSON.stringify(payloadFor(data)),
+                signal: ctrl.signal
+            });
+            const json = await res.json().catch(() => ({}));
+            const ok = res.ok && (json.success === true || json.success === 'true' || json.ok === true || res.status === 200);
+            if (!ok) throw new Error(json.message || `HTTP ${res.status}`);
+            formStatus = 'отправлено ✓'; renderDebug();
+            successEmail.textContent = data.get('email');
+            form.hidden = true;
+            successBox.hidden = false;
+            $('h3', successBox).focus();
+            notify('Заявка отправлена ✓');
+            form.reset();
+        } catch (err) {
+            formStatus = 'ошибка'; renderDebug();
+            const msg = err.name === 'AbortError'
+                ? 'Сервер не ответил вовремя.'
+                : 'Не удалось отправить заявку.';
+            showError(msg, data);
+            notify('Ошибка отправки — попробуйте ещё раз');
+        } finally {
+            clearTimeout(timer);
+            setSending(false);
+        }
+    });
+
+    $('#form-again').addEventListener('click', () => {
+        successBox.hidden = true;
+        form.hidden = false;
+        errorBox.hidden = true;
+        $('input[name="name"]', form).focus();
     });
 
     /* ---------- Footer year ---------- */

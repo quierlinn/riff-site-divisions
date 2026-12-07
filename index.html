@@ -247,20 +247,39 @@
           <button class="copy-email" type="button" aria-label="Скопировать email">⧉</button>
         </div>
       </div>
-      <form class="contact-form" data-reveal data-delay="120">
-        <label><span class="label-text">Ваше имя</span><input type="text" name="name" autocomplete="name" required placeholder="Как к вам обращаться"></label>
-        <label><span class="label-text">Направление</span>
-          <select name="direction">
-            <option>Лестницы</option>
-            <option>Изделия из шпона</option>
-            <option>Мебельные фасады</option>
-            <option>Другое</option>
-          </select>
-        </label>
-        <label><span class="label-text">О проекте</span><textarea name="message" rows="3" required placeholder="Пара слов о задаче, размерах и сроках"></textarea></label>
-        <button class="contact-button magnet" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
-        <p class="form-hint">Кнопка откроет ваш почтовый клиент с готовым письмом.</p>
-      </form>
+
+      <div class="contact-card" data-reveal data-delay="120">
+        <form class="contact-form" id="contact-form" novalidate>
+          <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label><span class="label-text">Ваше имя</span><input type="text" name="name" autocomplete="name" required placeholder="Как к вам обращаться"></label>
+          <label><span class="label-text">Email для ответа</span><input type="email" name="email" autocomplete="email" required placeholder="you@example.com"></label>
+          <label><span class="label-text">Телефон <em class="label-opt">необязательно</em></span><input type="tel" name="phone" autocomplete="tel" placeholder="+7 ___ ___-__-__"></label>
+          <label><span class="label-text">Направление</span>
+            <select name="direction">
+              <option>Лестницы</option>
+              <option>Изделия из шпона</option>
+              <option>Мебельные фасады</option>
+              <option>Другое</option>
+            </select>
+          </label>
+          <label><span class="label-text">О проекте</span><textarea name="message" rows="3" required placeholder="Пара слов о задаче, размерах и сроках"></textarea></label>
+          <label class="consent"><input type="checkbox" name="consent" required><span>Даю согласие на обработку персональных данных</span></label>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="contact-button magnet" type="submit">
+            <span class="btn-label">Отправить заявку</span>
+            <span class="btn-spinner" aria-hidden="true"></span>
+            <span class="btn-arrow" aria-hidden="true">↗</span>
+          </button>
+          <p class="form-hint">Заявка придёт напрямую на почту RIFF. Обычно отвечаем в течение дня.</p>
+        </form>
+
+        <div class="form-success" id="form-success" hidden>
+          <span class="form-success-icon" aria-hidden="true">✓</span>
+          <h3 tabindex="-1">Заявка отправлена</h3>
+          <p>Мы получили ваше сообщение и ответим на <strong id="success-email"></strong>. Если письмо не придёт в течение дня — напишите нам напрямую.</p>
+          <button type="button" class="form-again" id="form-again">Отправить ещё одну</button>
+        </div>
+      </div>
     </div>
     <div class="contact-bottom"><a href="mailto:peetzzz.tim@gmail.com">peetzzz.tim@gmail.com</a><span>Лестницы · Изделия из шпона · Мебельные фасады</span></div>
   </section>

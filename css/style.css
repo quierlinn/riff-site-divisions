@@ -435,3 +435,29 @@ body.nav-open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
     .js .preloader{display:none}
     .marquee-track{animation:none!important}
 }
+
+/* ============ Contact form: live delivery states ============ */
+[hidden]{display:none!important}
+.contact-card{background:var(--paper);padding:30px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(36,24,18,.08)}
+.contact-card .contact-form{background:transparent;border:0;box-shadow:none;padding:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.label-opt{font-style:normal;font-size:9px;color:var(--muted);letter-spacing:.08em}
+.consent{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.consent input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--copper);flex:none;cursor:pointer}
+.consent span{font-size:11px;line-height:1.5;color:var(--muted)}
+.form-error{margin:0;padding:12px 14px;font-size:12px;line-height:1.6;color:#8C2F1B;background:rgba(196,80,46,.12);border:1px solid var(--danger);border-radius:2px}
+.form-error a{font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.contact-button .btn-spinner{display:none;width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:var(--amber);border-radius:50%;animation:spin .7s linear infinite}
+.contact-form.is-sending .btn-spinner{display:block}
+.contact-form.is-sending .btn-arrow{display:none}
+.contact-button:disabled{opacity:.75;cursor:progress}
+@keyframes spin{to{transform:rotate(360deg)}}
+.form-success{display:grid;gap:14px;justify-items:start;padding:6px 0}
+.form-success-icon{width:46px;height:46px;border-radius:50%;background:var(--success);color:var(--walnut-deep);font-size:22px;display:grid;place-items:center;box-shadow:0 0 0 6px rgba(143,174,107,.18)}
+.form-success h3{font:600 24px var(--display);letter-spacing:-.03em;margin:0;outline:none}
+.form-success p{font-size:13px;line-height:1.7;color:var(--muted);margin:0}
+.form-success strong{color:var(--ink)}
+.form-again{border:1px solid var(--line);background:transparent;color:var(--ink);font:600 12px var(--sans);padding:11px 16px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.form-again:hover{background:var(--copper);border-color:var(--copper);color:#fff}
+.photo-debug-form{padding:10px 14px;border-top:1px solid rgba(255,255,255,.12);font-family:Consolas,monospace;font-size:10px;color:rgba(255,255,255,.65);letter-spacing:.04em}
+@media(max-width:620px){.contact-card{padding:22px}}
