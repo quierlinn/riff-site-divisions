@@ -1,10 +1,8 @@
-﻿[
-  { "file": "work-01.jpg", "category": "stairs",  "title": "Маршевая лестница с подступенками", "year": "2025", "location": "Нижний Новгород", "demo": "https://images.unsplash.com/photo-1502005229762-cf1b2da7c5d6?q=80&w=1000&auto=format&fit=crop" },
-  { "file": "work-02.jpg", "category": "veneer",  "title": "Обеденный стол из шпона дуба",      "year": "2025", "location": "Москва",          "demo": "https://images.unsplash.com/photo-1538688525198-9b88f6f53126?q=80&w=1000&auto=format&fit=crop" },
-  { "file": "work-03.jpg", "category": "facades", "title": "Кухня с матовыми фасадами",        "year": "2024", "location": "Казань",          "demo": "https://images.unsplash.com/photo-1556911220-bff31c812dba?q=80&w=1000&auto=format&fit=crop" },
-  { "file": "work-04.jpg", "category": "stairs",  "title": "Лестничный марш в таунхаусе",      "year": "2024", "location": "Нижний Новгород", "demo": "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1000&auto=format&fit=crop" },
-  { "file": "work-05.jpg", "category": "veneer",  "title": "Стеновые панели из ореха",         "year": "2025", "location": "Самара",          "demo": "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?q=80&w=1000&auto=format&fit=crop" },
-  { "file": "work-06.jpg", "category": "facades", "title": "Гардеробная с фрезеровкой",        "year": "2024", "location": "Москва",          "demo": "https://images.unsplash.com/photo-1541123437800-1bb1317badc2?q=80&w=1000&auto=format&fit=crop" },
-  { "file": "work-07.jpg", "category": "veneer",  "title": "Обеденная группа",                 "year": "2025", "location": "Нижний Новгород", "demo": "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?q=80&w=1000&auto=format&fit=crop" },
-  { "file": "work-08.jpg", "category": "facades", "title": "Светлая кухня со шпоном",          "year": "2025", "location": "Санкт-Петербург", "demo": "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?q=80&w=1000&auto=format&fit=crop" }
+[
+  { "file": "work-01.jpg", "category": "stairs",  "title": "Деревянная лестница в гостиной", "demo": "https://images.unsplash.com/photo-1773061696034-97a41cce1761?auto=format&fit=crop&w=1200&q=85" },
+  { "file": "work-02.jpg", "category": "stairs",  "title": "Лестница в интерьере лофта", "demo": "https://images.unsplash.com/photo-1768578927229-93ec4150fe9a?auto=format&fit=crop&w=1200&q=85" },
+  { "file": "work-03.jpg", "category": "veneer",  "title": "Деревянный комод в светлом интерьере", "demo": "https://images.unsplash.com/photo-1585128792020-803d29415281?auto=format&fit=crop&w=1200&q=85" },
+  { "file": "work-04.jpg", "category": "veneer",  "title": "Фактура деревянной столешницы", "demo": "https://images.unsplash.com/photo-1737534884876-426964ba462a?auto=format&fit=crop&w=1200&q=85" },
+  { "file": "work-05.jpg", "category": "facades", "title": "Светлая кухня с деревянными фасадами", "demo": "https://images.unsplash.com/photo-1778074976002-6e5d96cc294a?auto=format&fit=crop&w=1200&q=85" },
+  { "file": "work-06.jpg", "category": "facades", "title": "Кухня с деревянными фасадами и большими окнами", "demo": "https://images.unsplash.com/photo-1771371282665-545256b20dca?auto=format&fit=crop&w=1200&q=85" }
 ]
