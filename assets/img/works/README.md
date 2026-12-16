@@ -1,8 +1,15 @@
-﻿# Portfolio photo slots
+# Фотографии для страницы «Примеры»
 
-Drop a file named exactly as the "file" field in data/works.json
-(work-01.jpg, work-02.jpg, ...). It replaces the demo photo automatically.
-Any format works — rename it to .jpg. Recommended: 1200px wide, < 300 KB.
-Add a new entry to data/works.json to add a new card:
-{ "file": "work-09.jpg", "category": "stairs|veneer|facades",
-"title": "...", "year": "2026", "location": "...", "demo": "optional fallback URL" }
+Страница загружает локальные изображения, указанные в `data/works.json`.
+Исходные файлы из `tempImg/` скопированы сюда под понятными именами:
+
+| Файл страницы | Исходная фотография | Сюжет |
+| --- | --- | --- |
+| `staircase-storage-log-home.jpg` | `photo_2026-12-16_15-10-35.jpg` | Лестница и встроенные шкафы под маршем |
+| `staircase-light-wood-black-rail.jpg` | `photo_2026-12-16_15-10-45.jpg` | Светлая лестница с чёрным ограждением |
+| `built-in-storage-under-stairs.jpg` | `photo_2026-12-16_15-10-20.jpg` | Полки и закрытое хранение под лестницей |
+| `kitchen-wood-look-facades.jpg` | `photo_2026-12-16_15-10-58.jpg` | Кухня со светлыми и древесными фасадами |
+
+Подписи и описания редактируются в `data/works.json`. В тексте не указаны
+порода дерева, тип покрытия, адрес или год проекта: этих подтверждённых данных
+для фотографий нет.

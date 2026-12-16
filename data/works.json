@@ -1,8 +1,26 @@
 [
-  { "file": "work-01.jpg", "category": "stairs",  "title": "Деревянная лестница в гостиной", "demo": "https://images.unsplash.com/photo-1773061696034-97a41cce1761?auto=format&fit=crop&w=1200&q=85" },
-  { "file": "work-02.jpg", "category": "stairs",  "title": "Лестница в интерьере лофта", "demo": "https://images.unsplash.com/photo-1768578927229-93ec4150fe9a?auto=format&fit=crop&w=1200&q=85" },
-  { "file": "work-03.jpg", "category": "veneer",  "title": "Деревянный комод в светлом интерьере", "demo": "https://images.unsplash.com/photo-1585128792020-803d29415281?auto=format&fit=crop&w=1200&q=85" },
-  { "file": "work-04.jpg", "category": "veneer",  "title": "Фактура деревянной столешницы", "demo": "https://images.unsplash.com/photo-1737534884876-426964ba462a?auto=format&fit=crop&w=1200&q=85" },
-  { "file": "work-05.jpg", "category": "facades", "title": "Светлая кухня с деревянными фасадами", "demo": "https://images.unsplash.com/photo-1778074976002-6e5d96cc294a?auto=format&fit=crop&w=1200&q=85" },
-  { "file": "work-06.jpg", "category": "facades", "title": "Кухня с деревянными фасадами и большими окнами", "demo": "https://images.unsplash.com/photo-1771371282665-545256b20dca?auto=format&fit=crop&w=1200&q=85" }
+  {
+    "file": "staircase-storage-log-home.jpg",
+    "category": "stairs",
+    "title": "Лестница со встроенными шкафами",
+    "description": "Пространство под маршем использовано для закрытого хранения. Тёмные ступени и светлые фасады выделяются на фоне бревенчатых стен."
+  },
+  {
+    "file": "staircase-light-wood-black-rail.jpg",
+    "category": "stairs",
+    "title": "Лестница с чёрным ограждением",
+    "description": "Светлые деревянные ступени сочетаются с лаконичными чёрными стойками. Контраст подчёркивает геометрию лестницы и поворота."
+  },
+  {
+    "file": "built-in-storage-under-stairs.jpg",
+    "category": "furniture",
+    "title": "Система хранения под лестницей",
+    "description": "Ниша под лестничным маршем организована с помощью открытых полок и закрытых секций. Такое решение использует место, которое часто остаётся незадействованным."
+  },
+  {
+    "file": "kitchen-wood-look-facades.jpg",
+    "category": "facades",
+    "title": "Кухня с фасадами под дерево",
+    "description": "Тёплый древесный рисунок сочетается со светлыми фасадами и кирпичной стеной. Встроенная техника и шкафы объединены в цельную композицию."
+  }
 ]

@@ -394,13 +394,13 @@
     if (grid) {
         const empty = $('#works-empty');
         const filters = $$('.works-filter');
-        const counts = { all: $('#count-all'), stairs: $('#count-stairs'), veneer: $('#count-veneer'), facades: $('#count-facades') };
-        const stats = { total: $('#stat-total'), stairs: $('#stat-stairs'), veneer: $('#stat-veneer'), facades: $('#stat-facades') };
-        const LABEL = { stairs: '01 / Лестницы', veneer: '02 / Шпон', facades: '03 / Фасады' };
+        const counts = { all: $('#count-all'), stairs: $('#count-stairs'), furniture: $('#count-furniture'), facades: $('#count-facades') };
+        const stats = { total: $('#stat-total'), stairs: $('#stat-stairs'), furniture: $('#stat-furniture'), facades: $('#stat-facades') };
+        const LABEL = { stairs: '01 / Лестницы', furniture: '02 / Встроенная мебель', facades: '03 / Кухни и фасады' };
 
         const updateCounts = () => {
             const cards = $$('.works-card', grid);
-            const n = { all: cards.length, stairs: 0, veneer: 0, facades: 0 };
+            const n = { all: cards.length, stairs: 0, furniture: 0, facades: 0 };
             cards.forEach(c => { if (n[c.dataset.category] !== undefined) n[c.dataset.category]++; });
             Object.entries(counts).forEach(([k, el]) => { if (el) el.textContent = n[k]; });
             Object.entries(stats).forEach(([k, el]) => { if (el) el.textContent = n[k === 'total' ? 'all' : k]; });
@@ -411,16 +411,18 @@
             card.className = 'works-card lightbox-trigger';
             card.href = src;
             card.dataset.category = item.category;
-            card.dataset.caption = [item.title, item.year, item.location].filter(Boolean).join(' · ');
+            card.dataset.caption = [item.title, item.description, item.year, item.location].filter(Boolean).join(' · ');
             card.style.setProperty('--d', `${(i % 12) * 50}ms`);
             const img = document.createElement('img');
             img.src = src; img.alt = item.title; img.loading = 'lazy'; img.decoding = 'async';
             const cap = document.createElement('span'); cap.className = 'works-card-caption';
             const tag = document.createElement('span'); tag.className = 'works-card-tag'; tag.textContent = LABEL[item.category] || item.category;
             const h3 = document.createElement('h3'); h3.className = 'works-card-title'; h3.textContent = item.title;
+            const description = document.createElement('span'); description.className = 'works-card-description'; description.textContent = item.description || '';
             const meta = document.createElement('span'); meta.className = 'works-card-meta';
             [item.year, item.location].filter(Boolean).forEach(v => { const s = document.createElement('span'); s.textContent = v; meta.append(s); });
-            cap.append(tag, h3, meta);
+            cap.append(tag, h3, description);
+            if (meta.childElementCount) cap.append(meta);
             const zoom = document.createElement('span'); zoom.className = 'works-card-zoom'; zoom.setAttribute('aria-hidden', 'true'); zoom.textContent = '⤢';
             card.append(img, cap, zoom);
             return card;

@@ -40,6 +40,7 @@
 .works-card:hover .works-card-caption{opacity:1;translate:0 0}
 .works-card-tag{display:block;font-size:9px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--amber);margin-bottom:6px}
 .works-card-title{font:600 16px var(--display);letter-spacing:-.02em;margin:0 0 6px}
+.works-card-description{display:block;max-width:38ch;font-size:12px;line-height:1.55;color:rgba(247,240,228,.86);margin-bottom:10px}
 .works-card-meta{display:flex;gap:14px;font-size:11px;color:rgba(247,240,228,.7);letter-spacing:.04em}
 .works-card-zoom{position:absolute;top:14px;right:14px;z-index:3;width:34px;height:34px;border:1px solid rgba(255,255,255,.6);
     border-radius:50%;background:rgba(38,21,12,.4);color:#F7F0E4;display:grid;place-items:center;font-size:14px;
