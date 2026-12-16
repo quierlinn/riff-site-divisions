@@ -23,8 +23,17 @@
   {
     "file": "kitchen-wood-look-facades.jpg",
     "category": "facades",
-    "title": "Кухня с фасадами под дерево",
-    "description": "Тёплый древесный рисунок сочетается со светлыми фасадами и кирпичной стеной. Встроенная техника и шкафы объединены в цельную композицию.",
-    "gallery": ["kitchen-wood-look-facades.jpg", "kitchen-front-view.jpg"]
+    "title": "Лестница и мебель для цельного интерьера",
+    "description": "Проект объединяет лестницу на металлическом каркасе, стеллажи вокруг окна, обеденную зону, кухню и ТВ-зону. Древесные оттенки перекликаются в разных элементах, а чёрные металлические детали поддерживают общий ритм интерьера.",
+    "gallery": [
+      "kitchen-wood-look-facades.jpg",
+      "interior-window-shelving-01.jpg",
+      "interior-window-shelving-02.jpg",
+      "interior-live-edge-table-01.jpg",
+      "kitchen-front-view.jpg",
+      "interior-stair-kitchen.jpg",
+      "interior-media-wall.jpg",
+      "interior-live-edge-table-02.jpg"
+    ]
   }
 ]

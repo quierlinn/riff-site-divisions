@@ -16,6 +16,12 @@
 | `under-stair-storage-open.jpg` | `photo_2026-12-16_16-56-47.jpg` | Открытые секции хранения |
 | `kitchen-wood-look-facades.jpg` | `photo_2026-12-16_15-10-58.jpg` | Кухня со светлыми и древесными фасадами |
 | `kitchen-front-view.jpg` | `photo_2026-12-16_16-57-41.jpg` | Кухонный гарнитур фронтально |
+| `interior-window-shelving-01.jpg` | `photo_2026-12-16_16-57-47.jpg` | Стеллажи у окна и лестница |
+| `interior-window-shelving-02.jpg` | `photo_2026-12-16_16-57-49.jpg` | Другой ракурс стеллажей у окна |
+| `interior-live-edge-table-01.jpg` | `photo_2026-12-16_16-57-36.jpg` | Стол в интерьере |
+| `interior-stair-kitchen.jpg` | `photo_2026-12-16_16-57-42.jpg` | Лестница рядом с кухней и столом |
+| `interior-media-wall.jpg` | `photo_2026-12-16_16-57-44.jpg` | ТВ-зона и дверь |
+| `interior-live-edge-table-02.jpg` | `photo_2026-12-16_16-57-45.jpg` | Крупный ракурс стола |
 
 Список кадров каждого проекта задан полем `gallery` в `data/works.json`.
 Порядок файлов в массиве определяет порядок перелистывания.
