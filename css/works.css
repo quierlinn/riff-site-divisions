@@ -42,6 +42,8 @@
 .works-card-title{font:600 16px var(--display);letter-spacing:-.02em;margin:0 0 6px}
 .works-card-description{display:block;max-width:38ch;font-size:12px;line-height:1.55;color:rgba(247,240,228,.86);margin-bottom:10px}
 .works-card-meta{display:flex;gap:14px;font-size:11px;color:rgba(247,240,228,.7);letter-spacing:.04em}
+.works-card-count{position:absolute;top:14px;left:14px;z-index:3;padding:7px 10px;border:1px solid rgba(255,255,255,.55);border-radius:999px;
+    background:rgba(38,21,12,.48);color:#F7F0E4;font-size:10px;letter-spacing:.04em;backdrop-filter:blur(8px)}
 .works-card-zoom{position:absolute;top:14px;right:14px;z-index:3;width:34px;height:34px;border:1px solid rgba(255,255,255,.6);
     border-radius:50%;background:rgba(38,21,12,.4);color:#F7F0E4;display:grid;place-items:center;font-size:14px;
     opacity:0;scale:.9;transition:opacity .3s,scale .3s var(--ease),background .25s}

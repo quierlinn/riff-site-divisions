@@ -1,6 +1,6 @@
 # Фото для RIFF — временные изображения
 
-На главной странице ещё используются временные изображения с Unsplash для визуальной примерки. Страница `works.html` уже показывает выбранные фотографии работ RIFF из `assets/img/works/`; список и подписи находятся в `data/works.json`.
+На главной странице ещё используются временные изображения с Unsplash для визуальной примерки. Страница `works.html` (пункт меню «Портфолио») показывает фотографии работ RIFF из `assets/img/works/`; список, подписи и серии кадров по проектам находятся в `data/works.json`.
 
 ## Откуда взяты временные изображения
 
@@ -22,6 +22,6 @@
 | Карточки направлений | `assets/img/directions/stairs.jpg`, `veneer.jpg`, `facades.jpg` |
 | Блоки направлений | `assets/img/details/stairs-main.jpg`, `stairs-small.jpg`, `veneer-main.jpg`, `veneer-small.jpg`, `facades-main.jpg`, `facades-small.jpg` |
 | Галерея | `assets/img/gallery/work-01.jpg` … `work-06.jpg` |
-| Страница примеров | `assets/img/works/` — см. список в `assets/img/works/README.md` |
+| Портфолио | `assets/img/works/` — см. список в `assets/img/works/README.md` |
 
 Unsplash указывает для этих снимков свою бесплатную лицензию; страница лицензии: [unsplash.com/license](https://unsplash.com/license). Снимки в текущем виде — только интерьерные ориентиры, не фотографии изделий или проектов RIFF.

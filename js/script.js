@@ -229,16 +229,20 @@
         const lbCap = $('#lightbox-caption');
         const lbCount = $('#lightbox-counter');
         let index = 0;
+        let activeGallery = null;
+        let activeTitle = '';
         const triggers = () => $$('.lightbox-trigger:not(.is-hidden)');
         const show = i => {
-            const list = triggers();
+            const list = activeGallery || triggers();
             if (!list.length) return;
             index = (i + list.length) % list.length;
-            const el = list[index];
-            lbImg.src = el.getAttribute('href') || el.dataset.full || (el.querySelector('img') || {}).src || '';
-            lbImg.alt = el.dataset.caption || '';
-            lbCap.textContent = el.dataset.caption || '';
+            const item = list[index];
+            const el = activeGallery ? null : item;
+            lbImg.src = item.src || el.getAttribute('href') || el.dataset.full || (el.querySelector('img') || {}).src || '';
+            lbImg.alt = item.alt || (el && el.dataset.caption) || activeTitle;
+            lbCap.textContent = item.caption || activeTitle || (el && el.dataset.caption) || '';
             lbCount.textContent = `${index + 1} / ${list.length}`;
+            $('.lightbox-prev').hidden = $('.lightbox-next').hidden = list.length < 2;
         };
         document.addEventListener('click', e => {
             const el = e.target.closest('.lightbox-trigger');
@@ -247,7 +251,11 @@
             const list = triggers();
             const i = list.indexOf(el);
             if (i < 0) return;
-            show(i);
+            activeTitle = el.dataset.title || '';
+            try { activeGallery = JSON.parse(el.dataset.gallery || ''); }
+            catch { activeGallery = null; }
+            if (!Array.isArray(activeGallery) || !activeGallery.length) activeGallery = null;
+            show(activeGallery ? 0 : i);
             dialog.showModal();
         });
         $('.lightbox-prev').addEventListener('click', () => show(index - 1));
@@ -412,6 +420,13 @@
             card.href = src;
             card.dataset.category = item.category;
             card.dataset.caption = [item.title, item.description, item.year, item.location].filter(Boolean).join(' · ');
+            card.dataset.title = item.title;
+            const gallery = item.gallery || [item.file];
+            card.dataset.gallery = JSON.stringify(gallery.map(file => ({
+                src: `assets/img/works/${file}`,
+                alt: item.title
+            })));
+            card.setAttribute('aria-label', `${item.title}. Открыть фотогалерею проекта, фото: ${gallery.length}`);
             card.style.setProperty('--d', `${(i % 12) * 50}ms`);
             const img = document.createElement('img');
             img.src = src; img.alt = item.title; img.loading = 'lazy'; img.decoding = 'async';
@@ -424,7 +439,12 @@
             cap.append(tag, h3, description);
             if (meta.childElementCount) cap.append(meta);
             const zoom = document.createElement('span'); zoom.className = 'works-card-zoom'; zoom.setAttribute('aria-hidden', 'true'); zoom.textContent = '⤢';
-            card.append(img, cap, zoom);
+            card.append(img, cap);
+            if (gallery.length > 1) {
+                const count = document.createElement('span'); count.className = 'works-card-count'; count.textContent = `${gallery.length} фото`;
+                count.setAttribute('aria-hidden', 'true'); card.append(count);
+            }
+            card.append(zoom);
             return card;
         };
 

@@ -3,24 +3,28 @@
     "file": "staircase-storage-log-home.jpg",
     "category": "stairs",
     "title": "Лестница со встроенными шкафами",
-    "description": "Пространство под маршем использовано для закрытого хранения. Тёмные ступени и светлые фасады выделяются на фоне бревенчатых стен."
+    "description": "Пространство под маршем использовано для закрытого хранения. Тёмные ступени и светлые фасады выделяются на фоне бревенчатых стен.",
+    "gallery": ["staircase-storage-log-home.jpg", "log-stair-storage-open.jpg", "log-stair-storage-open-detail.jpg"]
   },
   {
     "file": "staircase-light-wood-black-rail.jpg",
     "category": "stairs",
     "title": "Лестница с чёрным ограждением",
-    "description": "Светлые деревянные ступени сочетаются с лаконичными чёрными стойками. Контраст подчёркивает геометрию лестницы и поворота."
+    "description": "Светлые деревянные ступени сочетаются с лаконичными чёрными стойками. Контраст подчёркивает геометрию лестницы и поворота.",
+    "gallery": ["staircase-light-wood-black-rail.jpg", "staircase-rail-detail-01.jpg", "staircase-rail-detail-02.jpg"]
   },
   {
     "file": "built-in-storage-under-stairs.jpg",
     "category": "furniture",
     "title": "Система хранения под лестницей",
-    "description": "Ниша под лестничным маршем организована с помощью открытых полок и закрытых секций. Такое решение использует место, которое часто остаётся незадействованным."
+    "description": "Ниша под лестничным маршем организована с помощью открытых полок и закрытых секций. Такое решение использует место, которое часто остаётся незадействованным.",
+    "gallery": ["built-in-storage-under-stairs.jpg", "under-stair-storage-angle.jpg", "under-stair-storage-open.jpg"]
   },
   {
     "file": "kitchen-wood-look-facades.jpg",
     "category": "facades",
     "title": "Кухня с фасадами под дерево",
-    "description": "Тёплый древесный рисунок сочетается со светлыми фасадами и кирпичной стеной. Встроенная техника и шкафы объединены в цельную композицию."
+    "description": "Тёплый древесный рисунок сочетается со светлыми фасадами и кирпичной стеной. Встроенная техника и шкафы объединены в цельную композицию.",
+    "gallery": ["kitchen-wood-look-facades.jpg", "kitchen-front-view.jpg"]
   }
 ]
