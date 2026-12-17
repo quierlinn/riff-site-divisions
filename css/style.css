@@ -83,7 +83,19 @@ body.nav-open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
 .hero h1 em{color:var(--amber);letter-spacing:-.05em}
 .hero h1 .line{display:block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em}
 .line-inner{display:inline-block}
-.hero-intro{font-size:16px;line-height:1.75;color:rgba(255,255,255,.72);max-width:440px;margin-bottom:34px}
+/* The three divisions, visible on the first screen */
+.hero-directions{display:grid;margin:0 0 30px;border-top:1px solid rgba(255,255,255,.16)}
+.hero-direction{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:18px;
+    padding:14px 6px;border-bottom:1px solid rgba(255,255,255,.16);
+    transition:background .3s,padding .3s var(--ease)}
+.hero-direction:hover,.hero-direction:focus-visible{background:rgba(240,178,90,.09);padding-left:16px}
+.hd-index{font:italic 500 15px/1 var(--serif);color:var(--amber);min-width:26px}
+.hd-body{display:block;min-width:0}
+.hd-name{display:block;font:600 17px/1.2 var(--display);letter-spacing:-.02em;color:#F7F0E4;transition:color .25s}
+.hd-note{display:block;font-size:11px;line-height:1.5;color:rgba(255,255,255,.55);margin-top:3px;letter-spacing:.02em}
+.hd-arrow{color:var(--amber);font-size:16px;transition:transform .3s var(--ease)}
+.hero-direction:hover .hd-name,.hero-direction:focus-visible .hd-name{color:var(--amber)}
+.hero-direction:hover .hd-arrow,.hero-direction:focus-visible .hd-arrow{transform:translate(3px,-3px)}
 .hero-actions{display:flex;align-items:center;gap:30px;flex-wrap:wrap}
 .round-link{position:relative;display:inline-flex;align-items:center;gap:24px;padding-bottom:10px;border-bottom:1px solid rgba(255,255,255,.5);font-size:12px;font-weight:700}
 .round-link::after,.detail-cta::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:1px;background:var(--amber);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
@@ -304,7 +316,7 @@ body.nav-open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
 .toast{position:fixed;left:50%;bottom:26px;z-index:120;transform:translate(-50%,20px);background:var(--walnut-deep);color:#F7F0E4;padding:12px 20px;font-size:13px;border-radius:2px;box-shadow:0 16px 40px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:opacity .35s,transform .35s var(--ease)}
 .toast.is-visible{opacity:1;transform:translate(-50%,0)}
 
-/* ============ Scroll reveal ============ */
+/* ============ Scroll reveal & hero entrance ============ */
 @media(prefers-reduced-motion:no-preference){
     .js [data-reveal]{opacity:0;translate:0 34px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
     .js [data-reveal="left"]{translate:-44px 0}
@@ -313,12 +325,12 @@ body.nav-open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
     .js .direction-grid .direction-card[data-reveal]{transition:opacity .8s var(--ease),translate .8s var(--ease),transform .22s ease,box-shadow .3s ease}
     .js .hero .line-inner{transform:translateY(112%);transition:transform 1s cubic-bezier(.19,1,.22,1)}
     .js .hero .line:nth-child(2) .line-inner{transition-delay:.12s}
-    .js .hero .eyebrow,.js .hero .hero-intro,.js .hero .hero-actions{opacity:0;translate:0 18px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
-    .js .hero .hero-intro{transition-delay:.35s}
+    .js .hero .eyebrow,.js .hero .hero-directions,.js .hero .hero-actions{opacity:0;translate:0 18px;transition:opacity .8s var(--ease),translate .8s var(--ease)}
+    .js .hero .hero-directions{transition-delay:.3s}
     .js .hero .hero-actions{transition-delay:.5s}
     .js .hero-art{opacity:0;scale:.96;transition:opacity 1s var(--ease) .3s,scale 1s var(--ease) .3s}
     .js .is-ready .hero .line-inner{transform:none}
-    .js .is-ready .hero .eyebrow,.js .is-ready .hero .hero-intro,.js .is-ready .hero .hero-actions{opacity:1;translate:0 0}
+    .js .is-ready .hero .eyebrow,.js .is-ready .hero .hero-directions,.js .is-ready .hero .hero-actions{opacity:1;translate:0 0}
     .js .is-ready .hero-art{opacity:1;scale:1}
 }
 
@@ -379,7 +391,11 @@ body.nav-open .burger span:last-child{transform:translateY(-4px) rotate(-45deg)}
     .header-cta span{padding-left:5px}
     .hero{padding:44px 7vw 74px}
     .hero h1{font-size:clamp(52px,14vw,84px)}
-    .hero-intro{font-size:14px}
+    .hero-directions{margin-bottom:24px}
+    .hero-direction{padding:12px 4px;gap:12px}
+    .hero-direction:hover,.hero-direction:focus-visible{padding-left:10px}
+    .hd-name{font-size:15px}
+    .hd-note{font-size:10px}
     .hero-art{height:340px;margin-top:24px}
     .art-sun{width:200px;height:200px;right:10%;top:0}
     .hero-photo-main{width:62%;right:4%;top:8px}
