@@ -82,7 +82,7 @@
             navLinks.forEach(a => a.classList.toggle('active', a.hash === '#' + en.target.id));
         });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['stairs', 'veneer', 'facades', 'contacts']
+    ['stairs', 'veneer', 'facades', 'solid', 'production', 'contacts']
         .map(id => document.getElementById(id))
         .filter(Boolean)
         .forEach(el => spy.observe(el));
@@ -108,7 +108,7 @@
     const slotState = new Map(slotPaths.map(p => [p, 'pending']));
 
     $$('img[data-fallback]').forEach(img => {
-        const box = img.closest('.card-visual, .media-main, .media-small, .gallery-item, .hero-photo');
+        const box = img.closest('.card-visual, .media-main, .media-small, .gallery-item, .hero-photo, .production-media');
         img.dataset.demo = img.src;
         img.addEventListener('load', () => img.classList.add('img-loaded'));
         img.addEventListener('error', () => {
@@ -238,7 +238,7 @@
             index = (i + list.length) % list.length;
             const item = list[index];
             const el = activeGallery ? null : item;
-            lbImg.src = item.src || el.getAttribute('href') || el.dataset.full || (el.querySelector('img') || {}).src || '';
+            lbImg.src = item.src || (el && (el.getAttribute('href') || el.dataset.full || (el.querySelector('img') || {}).src)) || '';
             lbImg.alt = item.alt || (el && el.dataset.caption) || activeTitle;
             lbCap.textContent = item.caption || activeTitle || (el && el.dataset.caption) || '';
             lbCount.textContent = `${index + 1} / ${list.length}`;
@@ -401,17 +401,24 @@
     const grid = $('#works-grid');
     if (grid) {
         const empty = $('#works-empty');
+        const none = $('#works-none');
         const filters = $$('.works-filter');
-        const counts = { all: $('#count-all'), stairs: $('#count-stairs'), furniture: $('#count-furniture'), facades: $('#count-facades') };
-        const stats = { total: $('#stat-total'), stairs: $('#stat-stairs'), furniture: $('#stat-furniture'), facades: $('#stat-facades') };
-        const LABEL = { stairs: '01 / Лестницы', furniture: '02 / Встроенная мебель', facades: '03 / Кухни и фасады' };
+        const counts = { all: $('#count-all'), stairs: $('#count-stairs'), furniture: $('#count-furniture'), facades: $('#count-facades'), solid: $('#count-solid') };
+        const stats = { total: $('#stat-total'), stairs: $('#stat-stairs'), furniture: $('#stat-furniture'), facades: $('#stat-facades'), solid: $('#stat-solid') };
+        const LABEL = { stairs: '01 / Лестницы', furniture: '02 / Встроенная мебель', facades: '03 / Кухни и фасады', solid: '04 / Массив' };
+
+        const syncNone = () => {
+            const visible = $$('.works-card:not(.is-hidden)', grid).length;
+            none.hidden = visible !== 0;
+        };
 
         const updateCounts = () => {
             const cards = $$('.works-card', grid);
-            const n = { all: cards.length, stairs: 0, furniture: 0, facades: 0 };
+            const n = { all: cards.length, stairs: 0, furniture: 0, facades: 0, solid: 0 };
             cards.forEach(c => { if (n[c.dataset.category] !== undefined) n[c.dataset.category]++; });
             Object.entries(counts).forEach(([k, el]) => { if (el) el.textContent = n[k]; });
             Object.entries(stats).forEach(([k, el]) => { if (el) el.textContent = n[k === 'total' ? 'all' : k]; });
+            syncNone();
         };
 
         const makeCard = (item, src, i) => {
@@ -453,6 +460,7 @@
             btn.classList.add('is-active'); btn.setAttribute('aria-selected', 'true');
             const f = btn.dataset.filter;
             $$('.works-card', grid).forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.category !== f));
+            syncNone();
         }));
 
         fetch('data/works.json')

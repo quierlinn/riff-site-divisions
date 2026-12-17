@@ -35,5 +35,21 @@
       "interior-media-wall.jpg",
       "interior-live-edge-table-02.jpg"
     ]
+  },
+  {
+    "file": "solid-oak-dining-table.jpg",
+    "category": "solid",
+    "title": "Обеденный стол из массива дуба",
+    "description": "Столешница из цельного дуба с живой кромкой и маслом натурального оттенка. Подстолье собрано на традиционных соединениях без видимого крепежа.",
+    "demo": "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=85",
+    "gallery": ["solid-oak-dining-table.jpg"]
+  },
+  {
+    "file": "solid-ash-work-desk.jpg",
+    "category": "solid",
+    "title": "Рабочий стол из массива ясеня",
+    "description": "Компактный стол для кабинета: ясень светлого тона, скруглённые кромки и выдвижной ящик под клавиатуру. Покрытие — матовое масло.",
+    "demo": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=85",
+    "gallery": ["solid-ash-work-desk.jpg"]
   }
 ]

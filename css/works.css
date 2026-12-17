@@ -55,6 +55,7 @@
     .works-card-zoom{opacity:1;scale:1}
 }
 
+.works-none{margin:0;padding:34px 20px;text-align:center;font-size:13px;color:var(--muted);border:1px dashed var(--line);border-radius:4px}
 .works-empty{display:grid;justify-items:center;gap:14px;padding:90px 20px;text-align:center;border:1px dashed var(--line);border-radius:4px}
 .works-empty-icon{width:46px;height:46px;border-radius:50%;background:rgba(196,80,46,.12);color:var(--danger);
     display:grid;place-items:center;font-size:18px}
