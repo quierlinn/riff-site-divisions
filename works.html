@@ -3,10 +3,10 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Портфолио RIFF: лестницы, встроенная мебель, кухни и мебель из массива. Собственное производство.">
+    <meta name="description" content="Портфолио RIFF: лестницы и изделия из шпона и массива — панели, откосы, подоконники, барные стойки, фасады. Собственное производство.">
     <meta name="theme-color" content="#A65A32">
     <meta property="og:title" content="RIFF — Портфолио">
-    <meta property="og:description" content="Лестницы, встроенная мебель, кухни и массив в проектах RIFF. Фотогалереи проектов.">
+    <meta property="og:description" content="Лестницы и изделия из шпона и массива в проектах RIFF. Фотогалереи проектов.">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="ru_RU">
     <title>RIFF — Портфолио</title>
@@ -56,16 +56,14 @@
     <a class="brand" href="index.html" aria-label="RIFF — на главную"><img src="assets/icons/logo.png" alt="RIFF"></a>
     <nav class="main-nav" aria-label="Основное меню">
         <a href="index.html#stairs" data-index="01" style="--i:0">Лестницы</a>
-        <a href="index.html#veneer" data-index="02" style="--i:1">Изделия из шпона</a>
-        <a href="index.html#facades" data-index="03" style="--i:2">Мебельные фасады</a>
-        <a href="index.html#solid" data-index="04" style="--i:3">Мебель из массива</a>
-        <a href="works.html" data-index="05" style="--i:4" aria-current="page">Портфолио</a>
-        <a href="index.html#contacts" data-index="06" style="--i:5">Контакты</a>
+        <a href="index.html#wood" data-index="02" style="--i:1">Шпон и массив</a>
+        <a href="works.html" data-index="03" style="--i:2" aria-current="page">Портфолио</a>
+        <a href="index.html#contacts" data-index="04" style="--i:3">Контакты</a>
         <div class="nav-contacts">
-            <a href="tel:+79200076371" style="--i:6">+7 920 007-63-71</a>
-            <a href="tel:+79200085416" style="--i:7">+7 920 008-54-16</a>
-            <a href="https://t.me/+79200076371" target="_blank" rel="noopener" style="--i:8">Telegram ↗</a>
-            <a href="https://max.ru/+79200076371" target="_blank" rel="noopener" style="--i:9">MAX ↗</a>
+            <a href="tel:+79200076371" style="--i:4">+7 920 007-63-71</a>
+            <a href="tel:+79200085416" style="--i:5">+7 920 008-54-16</a>
+            <a href="https://t.me/+79200076371" target="_blank" rel="noopener" style="--i:6">Telegram ↗</a>
+            <a href="https://max.ru/+79200076371" target="_blank" rel="noopener" style="--i:7">MAX ↗</a>
         </div>
     </nav>
     <div class="header-actions">
@@ -86,14 +84,13 @@
         <div class="works-hero-inner" data-reveal>
             <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> Портфолио RIFF · своё производство</p>
             <h1>Наши<br><em>проекты.</em></h1>
-            <p class="works-intro">Лестницы, встроенная мебель, кухни и мебель из массива, сделанные в нашем цеху. Нажмите на фотографию, чтобы открыть проект и полистать его ракурсы.</p>
+            <p class="works-intro">Лестницы и изделия из шпона и массива — панели, откосы, подоконники, барные стойки и фасады, сделанные в нашем цеху. Нажмите на фотографию, чтобы открыть проект и полистать его ракурсы.</p>
         </div>
         <div class="works-stats" data-reveal data-delay="120">
-            <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">изображений</span></div>
+            <div class="stat"><span class="stat-num" id="stat-total">0</span><span class="stat-label">проектов</span></div>
             <div class="stat"><span class="stat-num" id="stat-stairs">0</span><span class="stat-label">лестницы</span></div>
+            <div class="stat"><span class="stat-num" id="stat-wood">0</span><span class="stat-label">шпон и массив</span></div>
             <div class="stat"><span class="stat-num" id="stat-furniture">0</span><span class="stat-label">встроенная мебель</span></div>
-            <div class="stat"><span class="stat-num" id="stat-facades">0</span><span class="stat-label">фасады</span></div>
-            <div class="stat"><span class="stat-num" id="stat-solid">0</span><span class="stat-label">массив</span></div>
         </div>
     </section>
 
@@ -101,9 +98,8 @@
         <div class="works-filters" role="tablist" aria-label="Фильтр по направлению" data-reveal>
             <button class="works-filter is-active" data-filter="all" role="tab" aria-selected="true">Все <em id="count-all">0</em></button>
             <button class="works-filter" data-filter="stairs" role="tab" aria-selected="false">Лестницы <em id="count-stairs">0</em></button>
+            <button class="works-filter" data-filter="wood" role="tab" aria-selected="false">Шпон и массив <em id="count-wood">0</em></button>
             <button class="works-filter" data-filter="furniture" role="tab" aria-selected="false">Встроенная мебель <em id="count-furniture">0</em></button>
-            <button class="works-filter" data-filter="facades" role="tab" aria-selected="false">Кухни и фасады <em id="count-facades">0</em></button>
-            <button class="works-filter" data-filter="solid" role="tab" aria-selected="false">Мебель из массива <em id="count-solid">0</em></button>
         </div>
 
         <div class="works-grid" id="works-grid"></div>
@@ -124,7 +120,7 @@
 
 <footer class="site-footer">
     <a class="brand" href="index.html" aria-label="RIFF — на главную"><img src="assets/icons/logo.png" alt="RIFF"></a>
-    <nav class="footer-nav" aria-label="Меню в подвале"><a href="index.html#stairs">Лестницы</a><a href="index.html#veneer">Шпон</a><a href="index.html#facades">Фасады</a><a href="index.html#solid">Массив</a><a href="works.html" aria-current="page">Портфолио</a></nav>
+    <nav class="footer-nav" aria-label="Меню в подвале"><a href="index.html#stairs">Лестницы</a><a href="index.html#wood">Шпон и массив</a><a href="works.html" aria-current="page">Портфолио</a></nav>
     <span class="footer-place">Своё производство · Нижегородская область</span>
     <span>© <span id="year">2026</span> RIFF</span>
     <a href="index.html#top">Наверх ↑</a>

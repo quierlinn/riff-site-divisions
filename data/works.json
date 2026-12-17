@@ -22,8 +22,9 @@
   },
   {
     "file": "kitchen-wood-look-facades.jpg",
-    "category": "facades",
-    "title": "Лестница и мебель для цельного интерьера",
+    "category": "wood",
+    "product": "Фасады",
+    "title": "Кухня и лестница для цельного интерьера",
     "description": "Проект объединяет лестницу на металлическом каркасе, стеллажи вокруг окна, обеденную зону, кухню и ТВ-зону. Древесные оттенки перекликаются в разных элементах, а чёрные металлические детали поддерживают общий ритм интерьера.",
     "gallery": [
       "kitchen-wood-look-facades.jpg",
@@ -37,19 +38,30 @@
     ]
   },
   {
-    "file": "solid-oak-dining-table.jpg",
-    "category": "solid",
-    "title": "Обеденный стол из массива дуба",
-    "description": "Столешница из цельного дуба с живой кромкой и маслом натурального оттенка. Подстолье собрано на традиционных соединениях без видимого крепежа.",
-    "demo": "https://images.unsplash.com/photo-1519710164239-da123dc03ef4?auto=format&fit=crop&w=1200&q=85",
-    "gallery": ["solid-oak-dining-table.jpg"]
+    "file": "solid-oak-bar-counter.jpg",
+    "category": "wood",
+    "product": "Барные стойки",
+    "title": "Барная стойка из массива дуба",
+    "description": "Стойка с цельной столешницей и влагостойким маслом: толстая кромка, свес под барные стулья и скрытый крепёж основания.",
+    "demo": "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=1200&q=85",
+    "gallery": ["solid-oak-bar-counter.jpg"]
   },
   {
-    "file": "solid-ash-work-desk.jpg",
-    "category": "solid",
-    "title": "Рабочий стол из массива ясеня",
-    "description": "Компактный стол для кабинета: ясень светлого тона, скруглённые кромки и выдвижной ящик под клавиатуру. Покрытие — матовое масло.",
+    "file": "veneer-walnut-wall-panels.jpg",
+    "category": "wood",
+    "product": "Стеновые панели",
+    "title": "Стеновые панели из шпона ореха",
+    "description": "Реечные панели со скрытым крепежом и стыковкой рисунка по всей стене; шпон ореха на стабильной основе, матовое масло.",
+    "demo": "https://images.unsplash.com/photo-1493663284031-b7e3aefcae8e?auto=format&fit=crop&w=1200&q=85",
+    "gallery": ["veneer-walnut-wall-panels.jpg"]
+  },
+  {
+    "file": "solid-ash-window-sill.jpg",
+    "category": "wood",
+    "product": "Подоконники",
+    "title": "Подоконник-столешница из ясеня",
+    "description": "Цельный подоконник, переходящий в рабочую столешницу: скруглённая кромка, масло натурального тона, компенсационные пропилы снизу.",
     "demo": "https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=85",
-    "gallery": ["solid-ash-work-desk.jpg"]
+    "gallery": ["solid-ash-window-sill.jpg"]
   }
 ]

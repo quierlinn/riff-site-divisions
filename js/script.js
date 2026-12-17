@@ -82,7 +82,7 @@
             navLinks.forEach(a => a.classList.toggle('active', a.hash === '#' + en.target.id));
         });
     }, { rootMargin: '-40% 0px -55% 0px' });
-    ['stairs', 'veneer', 'facades', 'solid', 'production', 'contacts']
+    ['stairs', 'wood', 'production', 'contacts']
         .map(id => document.getElementById(id))
         .filter(Boolean)
         .forEach(el => spy.observe(el));
@@ -315,7 +315,7 @@
                 'Имя': data.get('name'),
                 'Email': data.get('email'),
                 'Телефон': data.get('phone') || '—',
-                'Направление': data.get('direction'),
+                'Изделие': data.get('direction'),
                 'Сообщение': data.get('message')
             };
             const subject = `RIFF — заявка: ${data.get('direction')}`;
@@ -331,7 +331,7 @@
 
         const showError = (msg, data) => {
             const bodyText = encodeURIComponent(
-                `Имя: ${data.get('name')}\nEmail: ${data.get('email')}\nТелефон: ${data.get('phone') || '—'}\nНаправление: ${data.get('direction')}\n\n${data.get('message')}`
+                `Имя: ${data.get('name')}\nEmail: ${data.get('email')}\nТелефон: ${data.get('phone') || '—'}\nИзделие: ${data.get('direction')}\n\n${data.get('message')}`
             );
             errorBox.innerHTML = '';
             errorBox.append(document.createTextNode(msg + ' '));
@@ -403,18 +403,31 @@
         const empty = $('#works-empty');
         const none = $('#works-none');
         const filters = $$('.works-filter');
-        const counts = { all: $('#count-all'), stairs: $('#count-stairs'), furniture: $('#count-furniture'), facades: $('#count-facades'), solid: $('#count-solid') };
-        const stats = { total: $('#stat-total'), stairs: $('#stat-stairs'), furniture: $('#stat-furniture'), facades: $('#stat-facades'), solid: $('#stat-solid') };
-        const LABEL = { stairs: '01 / Лестницы', furniture: '02 / Встроенная мебель', facades: '03 / Кухни и фасады', solid: '04 / Массив' };
+        const counts = { all: $('#count-all'), stairs: $('#count-stairs'), wood: $('#count-wood'), furniture: $('#count-furniture') };
+        const stats = { total: $('#stat-total'), stairs: $('#stat-stairs'), wood: $('#stat-wood'), furniture: $('#stat-furniture') };
+        const LABEL = { stairs: '01 / Лестницы', wood: '02 / Шпон и массив', furniture: 'Встроенная мебель' };
+        const requested = new URLSearchParams(location.search).get('filter');
+        let currentFilter = filters.some(b => b.dataset.filter === requested) ? requested : 'all';
 
         const syncNone = () => {
             const visible = $$('.works-card:not(.is-hidden)', grid).length;
             none.hidden = visible !== 0;
         };
 
+        const applyFilter = f => {
+            currentFilter = f;
+            filters.forEach(b => {
+                const on = b.dataset.filter === f;
+                b.classList.toggle('is-active', on);
+                b.setAttribute('aria-selected', String(on));
+            });
+            $$('.works-card', grid).forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.category !== f));
+            syncNone();
+        };
+
         const updateCounts = () => {
             const cards = $$('.works-card', grid);
-            const n = { all: cards.length, stairs: 0, furniture: 0, facades: 0, solid: 0 };
+            const n = { all: cards.length, stairs: 0, wood: 0, furniture: 0 };
             cards.forEach(c => { if (n[c.dataset.category] !== undefined) n[c.dataset.category]++; });
             Object.entries(counts).forEach(([k, el]) => { if (el) el.textContent = n[k]; });
             Object.entries(stats).forEach(([k, el]) => { if (el) el.textContent = n[k === 'total' ? 'all' : k]; });
@@ -426,7 +439,7 @@
             card.className = 'works-card lightbox-trigger';
             card.href = src;
             card.dataset.category = item.category;
-            card.dataset.caption = [item.title, item.description, item.year, item.location].filter(Boolean).join(' · ');
+            card.dataset.caption = [item.title, item.description, item.product, item.year, item.location].filter(Boolean).join(' · ');
             card.dataset.title = item.title;
             const gallery = item.gallery || [item.file];
             card.dataset.gallery = JSON.stringify(gallery.map(file => ({
@@ -438,7 +451,8 @@
             const img = document.createElement('img');
             img.src = src; img.alt = item.title; img.loading = 'lazy'; img.decoding = 'async';
             const cap = document.createElement('span'); cap.className = 'works-card-caption';
-            const tag = document.createElement('span'); tag.className = 'works-card-tag'; tag.textContent = LABEL[item.category] || item.category;
+            const tag = document.createElement('span'); tag.className = 'works-card-tag';
+            tag.textContent = item.product ? `${LABEL[item.category] || item.category} · ${item.product}` : (LABEL[item.category] || item.category);
             const h3 = document.createElement('h3'); h3.className = 'works-card-title'; h3.textContent = item.title;
             const description = document.createElement('span'); description.className = 'works-card-description'; description.textContent = item.description || '';
             const meta = document.createElement('span'); meta.className = 'works-card-meta';
@@ -455,13 +469,8 @@
             return card;
         };
 
-        filters.forEach(btn => btn.addEventListener('click', () => {
-            filters.forEach(b => { b.classList.remove('is-active'); b.setAttribute('aria-selected', 'false'); });
-            btn.classList.add('is-active'); btn.setAttribute('aria-selected', 'true');
-            const f = btn.dataset.filter;
-            $$('.works-card', grid).forEach(c => c.classList.toggle('is-hidden', f !== 'all' && c.dataset.category !== f));
-            syncNone();
-        }));
+        filters.forEach(btn => btn.addEventListener('click', () => applyFilter(btn.dataset.filter)));
+        applyFilter(currentFilter);
 
         fetch('data/works.json')
             .then(r => r.ok ? r.json() : [])
@@ -472,7 +481,10 @@
                     if (src) { grid.append(makeCard(item, src, rendered)); rendered++; }
                     settled++;
                     updateCounts();
-                    if (settled === items.length && rendered === 0) empty.hidden = false;
+                    if (settled === items.length) {
+                        applyFilter(currentFilter);
+                        if (rendered === 0) empty.hidden = false;
+                    }
                 };
                 items.forEach(item => {
                     const path = `assets/img/works/${item.file}`;
