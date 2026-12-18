@@ -1,0 +1,10 @@
+﻿target/
+data/
+.env
+.env.*
+!.env.example
+*.mv.db
+*.trace.db
+*.log
+.idea/
+*.iml

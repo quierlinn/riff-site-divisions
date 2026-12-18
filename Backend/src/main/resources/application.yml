@@ -1,0 +1,50 @@
+﻿server:
+  port: 8080
+  error:
+    include-message: never
+    include-stacktrace: never
+
+spring:
+  application:
+    name: riff-backend
+  datasource:
+    url: jdbc:h2:file:./data/riff-leads;AUTO_SERVER=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  h2:
+    console:
+      enabled: false
+  mail:
+    host: ${SMTP_HOST:smtp.gmail.com}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+          connectiontimeout: 5000
+          timeout: 5000
+          writetimeout: 5000
+
+riff:
+  cors:
+    allowed-origins:
+      - http://localhost:3000
+      - http://127.0.0.1:3000
+      - https://quierlinn.github.io
+  mail:
+    to: peetzzz.tim@gmail.com
+    from: ${SMTP_USERNAME:no-reply@riff.local}
+  admin:
+    token: ${RIFF_ADMIN_TOKEN:}
+  rate:
+    limit: 5
+    window: 10m

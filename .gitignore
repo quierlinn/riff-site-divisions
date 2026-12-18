@@ -1,16 +1,31 @@
 ﻿# IDE
 .idea/
 .vscode/
+*.iml
 
 # OS
 .DS_Store
 Thumbs.db
 desktop.ini
 
-# Temp / logs
+# Temp / logs / scratch
 *.log
 .cache/
+tempImg/
 
 # Future tooling
 node_modules/
 dist/
+
+# Backend secrets & local data (defense in depth)
+Backend/.env
+Backend/.env.*
+!Backend/.env.example
+Backend/data/
+Backend/target/
+*.mv.db
+*.trace.db
+*.pem
+*.key
+*.p12
+*.jks

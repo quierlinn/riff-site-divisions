@@ -1,0 +1,17 @@
+﻿spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://db:5432/riff}
+    driver-class-name: org.postgresql.Driver
+    username: ${DB_USER:riff}
+    password: ${DB_PASSWORD:riff}
+  jpa:
+    hibernate:
+      ddl-auto: update
+  h2:
+    console:
+      enabled: false
+
+riff:
+  cors:
+    allowed-origins:
+      - https://quierlinn.github.io

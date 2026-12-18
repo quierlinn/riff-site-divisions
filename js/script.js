@@ -1,4 +1,4 @@
-/* RIFF — interactions, drop-in photo slots, universal lightbox, portfolio, contact form. */
+/* RIFF — interactions, drop-in photo slots, universal lightbox, portfolio, own-backend contact form. */
 (() => {
     'use strict';
 
@@ -9,19 +9,12 @@
     const body = document.body;
     const EMAIL = 'peetzzz.tim@gmail.com';
 
-    /* Contact delivery: Web3Forms / Formspree APIs are CORS-safe for browser fetch.
-       Get a free key at web3forms.com with EMAIL and paste it below. */
-    const FORM_CONFIG = {
-        provider: 'web3forms',
-        web3formsKey: '',
-        formspreeId: '',
-        email: EMAIL
-    };
+    /* Own Java backend. Local dev hits localhost; production uses the TLS domain
+       of the deployed riff-backend (Caddy). Pages itself cannot run Java. */
+    const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1')
+        ? 'http://localhost:8080'
+        : 'https://api.your-domain.ru';
     let formStatus = 'ожидание';
-    const formConfigured = () =>
-        FORM_CONFIG.provider === 'web3forms' ? FORM_CONFIG.web3formsKey.trim().length > 0
-            : FORM_CONFIG.provider === 'formspree' ? FORM_CONFIG.formspreeId.trim().length > 0
-                : false;
 
     /* ---------- Preloader + entrance ---------- */
     const preloader = $('.preloader');
@@ -166,10 +159,7 @@
                 return `<li class="is-${s}"><i></i><span class="photo-debug-file">${folder}/${name}</span><em>${label}</em></li>`;
             }).join('')
             : '<li class="is-demo"><i></i><span class="photo-debug-file">photo-слотов на этой странице нет</span></li>';
-        const target = FORM_CONFIG.provider === 'web3forms'
-            ? (formConfigured() ? 'key задан' : 'KEY НЕ ЗАДАН')
-            : (formConfigured() ? FORM_CONFIG.formspreeId : 'ID НЕ ЗАДАН');
-        debugEl.querySelector('.photo-debug-form').textContent = `Форма: ${FORM_CONFIG.provider} → ${target} · ${formStatus}`;
+        debugEl.querySelector('.photo-debug-form').textContent = `Форма: свой backend → ${API_BASE} · ${formStatus}`;
     }
     probeSlots();
     renderDebug();
@@ -296,7 +286,7 @@
         }
     });
 
-    /* ---------- Contact form ---------- */
+    /* ---------- Contact form → own Java backend ---------- */
     const form = $('#contact-form');
     if (form) {
         const successBox = $('#form-success');
@@ -304,24 +294,6 @@
         const errorBox = $('#form-error');
         const submitBtn = $('.contact-button', form);
         const btnLabel = $('.btn-label', submitBtn);
-
-        const endpointFor = () =>
-            FORM_CONFIG.provider === 'formspree'
-                ? `https://formspree.io/f/${FORM_CONFIG.formspreeId.trim()}`
-                : 'https://api.web3forms.com/submit';
-
-        const payloadFor = data => {
-            const fields = {
-                'Имя': data.get('name'),
-                'Email': data.get('email'),
-                'Телефон': data.get('phone') || '—',
-                'Изделие': data.get('direction'),
-                'Сообщение': data.get('message')
-            };
-            const subject = `RIFF — заявка: ${data.get('direction')}`;
-            if (FORM_CONFIG.provider === 'formspree') return { ...fields, _subject: subject, _gotcha: data.get('_honey') || '' };
-            return { access_key: FORM_CONFIG.web3formsKey.trim(), subject, from_name: 'Сайт RIFF', botcheck: data.get('_honey') || '', ...fields };
-        };
 
         const setSending = on => {
             form.classList.toggle('is-sending', on);
@@ -347,12 +319,14 @@
             errorBox.hidden = true;
             if (!form.reportValidity()) return;
             const data = new FormData(form);
-            if (data.get('_honey')) { form.reset(); return; }
-            if (!formConfigured()) {
-                formStatus = 'не настроена (нет ключа)'; renderDebug();
-                showError('Форма ещё не подключена к почтовому сервису.', data);
-                return;
-            }
+            const payload = {
+                name: data.get('name'),
+                email: data.get('email'),
+                phone: data.get('phone') || '',
+                product: data.get('direction'),
+                message: data.get('message'),
+                website: data.get('_honey') || ''
+            };
             if (!navigator.onLine) {
                 formStatus = 'ошибка (offline)'; renderDebug();
                 showError('Похоже, нет интернета.', data);
@@ -363,15 +337,26 @@
             const ctrl = new AbortController();
             const timer = setTimeout(() => ctrl.abort(), 15000);
             try {
-                const res = await fetch(endpointFor(), {
+                const res = await fetch(`${API_BASE}/api/leads`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-                    body: JSON.stringify(payloadFor(data)),
+                    body: JSON.stringify(payload),
                     signal: ctrl.signal
                 });
                 const json = await res.json().catch(() => ({}));
-                const ok = res.ok && (json.success === true || json.success === 'true' || json.ok === true);
-                if (!ok) throw new Error(json.message || `HTTP ${res.status}`);
+                if (res.status === 429) {
+                    formStatus = 'rate limited'; renderDebug();
+                    showError('Слишком много заявок подряд. Подождите немного или напишите напрямую.', data);
+                    notify('Слишком много заявок — попробуйте позже');
+                    return;
+                }
+                if (res.status === 400) {
+                    formStatus = 'validation error'; renderDebug();
+                    const first = json.fields ? Object.values(json.fields)[0] : null;
+                    showError(first ? `Проверьте поля: ${first}` : 'Проверьте заполнение полей.', data);
+                    return;
+                }
+                if (!res.ok) throw new Error(json.error || `HTTP ${res.status}`);
                 formStatus = 'отправлено ✓'; renderDebug();
                 successEmail.textContent = data.get('email');
                 form.hidden = true;
